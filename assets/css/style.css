@@ -599,3 +599,16 @@ html.jl-anim .jl-reveal.jl-in{opacity:1;transform:none}
 .chat-viewtab{flex:1;padding:.7rem 1rem;border:1px solid #102B46;border-radius:999px;background:#fff;color:#102B46;font:700 .95rem "Source Sans 3",sans-serif;cursor:pointer}
 .chat-viewtab.active{background:#102B46;color:#E9CE8C}
 #chat-settings .settings-card{margin-bottom:1rem}
+
+/* --- Sal's fixes 2026-12-07: clean hero (no image stack) + topbar fits phones --- */
+.hero-grid{grid-template-columns:1fr;max-width:860px}
+@media (max-width:720px){
+  .topbar{overflow:hidden}
+  .topbar .container{justify-content:flex-start;padding-top:7px;padding-bottom:7px}
+  .topbar-right{flex-wrap:wrap;gap:5px 10px;min-width:0}
+  .topbar-sep{display:none}
+  .topbar-updates{margin-right:0}
+  .topbar-ig{max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+  .topbar-install{display:none}
+  .hero{padding:52px 0 48px}
+}
