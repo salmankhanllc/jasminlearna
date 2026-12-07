@@ -84,3 +84,41 @@
     collectButtons();
   }
 })();
+
+/* Updates button: check for a newer version of the site/app and refresh. */
+(function () {
+  var btn = document.getElementById("jlUpdatesBtn");
+  if (!btn) return;
+  var busy = false;
+  btn.addEventListener("click", function () {
+    if (busy) return;
+    busy = true;
+    var original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Checking…";
+    function latest() {
+      btn.textContent = "You have the latest version ✓";
+      setTimeout(function () { btn.textContent = original; btn.disabled = false; busy = false; }, 2600);
+    }
+    if (!("serviceWorker" in navigator)) { latest(); return; }
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) { latest(); return; }
+      var reloaded = false;
+      function onUpdateFound() {
+        var sw = reg.installing || reg.waiting;
+        if (!sw) { latest(); return; }
+        if (sw.state === "activated" || sw.state === "redundant") { latest(); return; }
+        sw.addEventListener("statechange", function () {
+          if (sw.state === "activated" && !reloaded) { reloaded = true; window.location.reload(); }
+          else if (sw.state === "redundant") { latest(); }
+        });
+        setTimeout(function () { if (!reloaded) latest(); }, 5000);
+      }
+      reg.addEventListener("updatefound", onUpdateFound);
+      reg.update().then(function () {
+        if (reg.waiting) { onUpdateFound(); }
+        else if (!reg.installing) { setTimeout(function () { if (!reloaded && busy) latest(); }, 2500); }
+      }).catch(function () { latest(); });
+    }).catch(function () { latest(); });
+  });
+})();
