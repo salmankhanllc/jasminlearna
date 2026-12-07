@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — JasminLearna</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<!-- ============ SETUP PENDING (shown only if config.js still has placeholders) ============ -->
+<div class="login-wrap hidden" id="setup-view">
+  <div class="login-card">
+    <h1>JasminLearna Admin</h1>
+    <p class="sub">Learn English with Confidence</p>
+    <div class="notice">
+      <strong>Setup pending.</strong><br>
+      This website is not yet connected to its database. To finish setup, the site owner must:
+      <ol style="margin:10px 0 6px;padding-left:20px">
+        <li>Create the free Supabase project and run <code>supabase/schema.sql</code> and <code>supabase/seed.sql</code></li>
+        <li>Create the admin user in Supabase Auth</li>
+        <li>Put the Supabase URL and anon key in <code>assets/js/config.js</code></li>
+      </ol>
+      Full steps are in <strong>README.md</strong>. The public website already works in reading mode; the admin opens as soon as setup is complete. Nothing can be signed in or saved until then.
+    </div>
+    <p><a href="../index.html">&larr; Back to the website</a></p>
+  </div>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div class="login-wrap hidden" id="login-view">
+  <form class="login-card" id="login-form">
+    <h1>Admin sign in</h1>
+    <p class="sub">JasminLearna — authorised administrators only. There is no public registration.</p>
+    <div class="field"><label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit" style="width:100%">Sign in</button>
+    <p class="form-note" id="login-note"></p>
+    <p style="font-size:.88rem"><a href="#" id="reset-link">Forgot password? Reset by email</a></p>
+    <p style="font-size:.88rem"><a href="../index.html">&larr; Back to the website</a></p>
+  </form>
+</div>
+
+<!-- ============ ADMIN APP ============ -->
+<div class="admin-shell hidden" id="app-view">
+  <aside class="sidebar">
+    <div class="brandbox"><div class="nm">JasminLearna</div><div class="tg">Admin Desk</div></div>
+    <nav id="side-nav">
+      <a href="#" data-view="dashboard" class="active">Dashboard</a>
+      <a href="#" data-view="lessons">All Lessons</a>
+      <a href="#" data-view="editor">Create Lesson</a>
+      <a href="#" data-view="categories">Categories</a>
+      <a href="#" data-view="subscribers">Newsletter Subscribers</a>
+      <a href="#" data-view="messages">Contact Messages</a>
+      <a href="../index.html">View Website</a>
+    </nav>
+    <div class="spacer"></div>
+    <nav><a href="#" id="signout-link">Sign out (<span id="admin-email"></span>)</a></nav>
+  </aside>
+
+  <main class="main">
+    <!-- Dashboard -->
+    <section data-panel="dashboard">
+      <h1>Dashboard</h1>
+      <p class="lede">Welcome back. Here is your website at a glance.</p>
+      <div class="stat-grid">
+        <div class="stat"><div class="num" id="st-published">–</div><div class="lbl">Published lessons</div></div>
+        <div class="stat"><div class="num" id="st-drafts">–</div><div class="lbl">Draft lessons</div></div>
+        <div class="stat"><div class="num" id="st-cats">–</div><div class="lbl">Categories</div></div>
+        <div class="stat"><div class="num" id="st-subs">–</div><div class="lbl">Newsletter subscribers</div></div>
+        <div class="stat"><div class="num" id="st-views">–</div><div class="lbl">Lesson views recorded</div></div>
+        <div class="stat"><div class="num" id="st-msgs">–</div><div class="lbl">Contact messages</div></div>
+      </div>
+      <div class="panel"><h2>Recent lessons</h2><div id="dash-recent-lessons">Loading…</div></div>
+      <div class="panel"><h2>Recent contact messages</h2><div id="dash-recent-msgs">Loading…</div></div>
+    </section>
+
+    <!-- Lessons list -->
+    <section data-panel="lessons" class="hidden">
+      <h1>All Lessons</h1>
+      <p class="lede">Edit, publish, unpublish or delete lessons. Drafts are visible only here.</p>
+      <p><button class="btn" id="new-lesson-btn">+ Create a lesson</button></p>
+      <div class="panel"><div id="lessons-table">Loading…</div></div>
+    </section>
+
+    <!-- Editor -->
+    <section data-panel="editor" class="hidden">
+      <h1 id="editor-title">Create Lesson</h1>
+      <p class="lede">Write the lesson, choose its skill category, then save as a draft or publish it.</p>
+      <form class="panel" id="lesson-form">
+        <input type="hidden" id="ed-id">
+        <div class="field"><label for="ed-title">Title *</label><input id="ed-title" required></div>
+        <div class="row-flex">
+          <div class="field"><label for="ed-slug">URL slug</label><input id="ed-slug" placeholder="auto-created from the title"><p class="hint">The lesson's web address: lesson.html?slug=… Leave blank to auto-create.</p></div>
+          <div class="field"><label for="ed-category">Category (skill) *</label><select id="ed-category" required></select></div>
+        </div>
+        <div class="field"><label for="ed-excerpt">Excerpt (short summary shown on cards)</label><textarea id="ed-excerpt" rows="2"></textarea></div>
+        <div class="field">
+          <label for="ed-content">Lesson content *</label>
+          <div class="toolbar" id="ed-toolbar">
+            <button type="button" data-wrap="h2">Heading</button>
+            <button type="button" data-wrap="h3">Sub-heading</button>
+            <button type="button" data-wrap="strong">Bold</button>
+            <button type="button" data-wrap="em">Italic</button>
+            <button type="button" data-wrap="ul">Bullet list</button>
+            <button type="button" data-wrap="ol">Numbered list</button>
+            <button type="button" data-wrap="blockquote">Quote</button>
+            <button type="button" data-wrap="link">Link</button>
+            <button type="button" data-wrap="table">Table</button>
+          </div>
+          <textarea id="ed-content" required></textarea>
+          <p class="hint">Use the buttons to format. Headings (H2) automatically build the lesson's table of contents. Content is sanitised before it is shown publicly.</p>
+        </div>
+        <div class="row-flex">
+          <div class="field"><label for="ed-image">Featured image URL (optional)</label><input id="ed-image" placeholder="https://…"></div>
+          <div class="field"><label for="ed-image-alt">Image alt text / caption</label><input id="ed-image-alt"></div>
+        </div>
+        <div class="row-flex">
+          <div class="field"><label for="ed-seo-title">SEO title</label><input id="ed-seo-title"></div>
+          <div class="field"><label for="ed-reading">Reading time (minutes)</label><input id="ed-reading" type="number" min="1" value="5"></div>
+        </div>
+        <div class="field"><label for="ed-seo-desc">SEO description</label><textarea id="ed-seo-desc" rows="2"></textarea></div>
+        <div class="row-flex">
+          <div class="field"><label for="ed-status">Status</label>
+            <select id="ed-status"><option value="draft">Draft</option><option value="published">Published</option><option value="scheduled">Scheduled</option></select></div>
+          <div class="field"><label for="ed-published-at">Publish date</label><input id="ed-published-at" type="datetime-local"></div>
+          <div class="field"><label><input type="checkbox" id="ed-featured" style="width:auto"> Featured lesson</label>
+          <label><input type="checkbox" id="ed-sample" style="width:auto"> Sample lesson badge</label></div>
+        </div>
+        <p>
+          <button class="btn" type="submit">Save lesson</button>
+          <button class="btn btn-outline" type="button" id="ed-preview">Preview</button>
+          <button class="btn btn-outline" type="button" id="ed-cancel">Cancel</button>
+        </p>
+        <p class="form-note" id="ed-note"></p>
+        <div class="panel hidden" id="preview-box" style="margin-top:16px"><h2>Preview</h2><div id="preview-body"></div></div>
+      </form>
+    </section>
+
+    <!-- Categories -->
+    <section data-panel="categories" class="hidden">
+      <h1>Categories</h1>
+      <p class="lede">The ten English skills. You can add, rename, reorder or delete categories. A category that still has lessons cannot be deleted until its lessons are moved.</p>
+      <form class="panel" id="cat-form">
+        <input type="hidden" id="cat-id">
+        <div class="row-flex">
+          <div class="field"><label for="cat-name">Name *</label><input id="cat-name" required></div>
+          <div class="field"><label for="cat-slug">Slug</label><input id="cat-slug" placeholder="auto-created"></div>
+          <div class="field"><label for="cat-order">Order</label><input id="cat-order" type="number" value="0"></div>
+        </div>
+        <div class="field"><label for="cat-desc">Description</label><textarea id="cat-desc" rows="2"></textarea></div>
+        <button class="btn" type="submit">Save category</button>
+        <button class="btn btn-outline" type="button" id="cat-cancel">Clear</button>
+        <p class="form-note" id="cat-note"></p>
+      </form>
+      <div class="panel"><div id="cats-table">Loading…</div></div>
+    </section>
+
+    <!-- Subscribers -->
+    <section data-panel="subscribers" class="hidden">
+      <h1>Newsletter Subscribers</h1>
+      <p class="lede">Everyone who subscribed on the website. (Sending the newsletter itself is done from your own email — this list is your subscriber record.)</p>
+      <div class="panel"><div id="subs-table">Loading…</div></div>
+    </section>
+
+    <!-- Messages -->
+    <section data-panel="messages" class="hidden">
+      <h1>Contact Messages</h1>
+      <p class="lede">Messages sent from the website's contact form.</p>
+      <div class="panel"><div id="msgs-table">Loading…</div></div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
