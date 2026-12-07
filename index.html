@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JasminLearna — Learn English with Confidence</title>
+<meta name="description" content="JasminLearna is an English learning website by teacher Jasmin: clear lessons in grammar, vocabulary, speaking, pronunciation and IELTS preparation. Learn English with confidence.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JasminLearna">
+<meta property="og:title" content="JasminLearna — Learn English with Confidence">
+<meta property="og:description" content="Clear, professional English lessons by teacher Jasmin — grammar, speaking, pronunciation, vocabulary and IELTS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"JasminLearna","slogan":"Learn English with Confidence","description":"English learning lessons by teacher Jasmin."}
+</script>
+</head>
+<body>
+<div class="topbar"><div class="container"><span>Learn English with Confidence</span><a href="admin/">Admin sign in</a></div></div>
+<header class="site-header"><div class="container">
+  <a class="brand" href="index.html"><span class="brand-mark">J<span>L</span></span><span><span class="brand-name">JasminLearna</span><span class="brand-tag">Learn English with Confidence</span></span></a>
+  <button class="nav-toggle" aria-label="Menu">Menu</button>
+  <nav class="main-nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="lessons.html">Lessons</a>
+    <a href="category.html?slug=grammar">Grammar</a>
+    <a href="category.html?slug=speaking-conversation">Speaking</a>
+    <a href="category.html?slug=ielts-exam-english">IELTS</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="container fade-up">
+  <div class="eyebrow">English lessons by Jasmin</div>
+  <h1>Learn English with Confidence</h1>
+  <p class="lead">Clear, well-organised English lessons — grammar, vocabulary, speaking, pronunciation and exam preparation — written for learners who want real progress, step by step.</p>
+  <form class="hero-search" id="hero-search" role="search">
+    <input type="search" id="hero-q" placeholder="Search lessons — try “present simple” or “IELTS”" aria-label="Search lessons">
+    <button type="submit">Search</button>
+  </form>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><div><span class="kicker">Start here</span><h2>Featured Lesson</h2></div><a href="lessons.html">All lessons &rarr;</a></div>
+  <div class="featured-layout" id="featured-lesson"><p>Loading…</p></div>
+</div></section>
+
+<section class="section section-soft"><div class="container">
+  <div class="section-head"><div><span class="kicker">Browse by skill</span><h2>What would you like to learn?</h2></div></div>
+  <div class="grid grid-3" id="home-categories"><p>Loading…</p></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><div><span class="kicker">Fresh from the classroom</span><h2>Latest Lessons</h2></div><a href="lessons.html">View all &rarr;</a></div>
+  <div class="grid grid-3" id="latest-lessons"><p>Loading…</p></div>
+</div></section>
+
+<section class="section section-soft"><div class="container">
+  <div class="teacher fade-up">
+    <div class="teacher-photo" aria-hidden="true">J<span>L</span></div>
+    <div>
+      <span class="kicker" style="color:#8a6d14;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700">Meet your teacher</span>
+      <h2 style="font-size:1.9rem">Lessons by Jasmin</h2>
+      <p>JasminLearna is the teaching website of Jasmin, an English teacher. Every lesson here is written to be clear, honest and practical — no shortcuts promised, just sound teaching and steady practice.</p>
+      <p><a class="btn btn-outline" href="about.html">More about JasminLearna</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+  <div class="newsletter fade-up">
+    <h2>English tips in your inbox</h2>
+    <p>One thoughtful email with a lesson highlight and a practice idea. No spam, ever. Unsubscribe at any time.</p>
+    <form id="newsletter-form"><input type="email" placeholder="Your email address" aria-label="Email address" required><button class="btn btn-gold" type="submit">Subscribe</button></form>
+    <p class="form-note" id="newsletter-note"></p>
+  </div>
+</div></section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4>JasminLearna</h4>
+      <p style="font-size:.95rem;max-width:300px">Learn English with Confidence. Clear English lessons by teacher Jasmin, for learners everywhere.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="lessons.html">All Lessons</a><a href="category.html?slug=english-for-beginners">For Beginners</a><a href="category.html?slug=grammar">Grammar</a><a href="category.html?slug=ielts-exam-english">IELTS &amp; Exams</a>
+    </div>
+    <div><h4>Website</h4>
+      <a href="about.html">About</a><a href="contact.html">Contact</a><a href="admin/">Admin sign in</a>
+    </div>
+    <div><h4>Policies</h4>
+      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="editorial.html">Editorial Policy</a><a href="cookies.html">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© <span id="yr"></span> JasminLearna. All rights reserved.</span><span>Learn More. Speak More. Grow Every Day.</span></div></div>
+</footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>
