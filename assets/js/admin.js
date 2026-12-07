@@ -100,9 +100,24 @@
   });
 
   function enterApp(user) {
-    $("admin-email").textContent = user.email || "";
-    show("app-view");
-    loadCategoriesCache().then(function () { switchPanel("dashboard"); });
+    /* Role gate: this desk opens ONLY for an account whose profile role
+       is "admin" (the teacher). A student who lands here — for example by
+       tapping an email-confirmation link — is signed out and told plainly;
+       the dashboard never renders for a non-admin account. */
+    sb.from("profiles").select("role").eq("id", user.id).single().then(function (r) {
+      if (!r.data || r.data.role !== "admin") {
+        sb.auth.signOut().then(function () {
+          show("login-view");
+          var note = $("login-note");
+          note.textContent = "This desk is for the academy teacher only. Student accounts sign in on the Chat page of the website or in the app.";
+          note.className = "form-note err";
+        }, function () { show("login-view"); });
+        return;
+      }
+      $("admin-email").textContent = user.email || "";
+      show("app-view");
+      loadCategoriesCache().then(function () { switchPanel("dashboard"); });
+    });
   }
 
   /* Recovery links also fire this event when Supabase processes them;
