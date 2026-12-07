@@ -15,6 +15,20 @@
     $("setup-view").classList.remove("hidden");
     return;
   }
+  /* Invite / recovery arrival: if she opens the email invitation (or a
+     password-reset) link, Supabase lands her here with #type=invite or
+     #type=recovery in the URL and a live session, but no password yet.
+     Capture the type NOW, before the client below processes and clears
+     the hash. Any failure here must never disturb the normal flow. */
+  var arrivalType = null;
+  try {
+    var rawHash = window.location.hash || "";
+    if (rawHash.indexOf("type=invite") !== -1) arrivalType = "invite";
+    else if (rawHash.indexOf("type=recovery") !== -1) arrivalType = "recovery";
+  } catch (e) { arrivalType = null; }
+  var pwGate = !!arrivalType; // true while a password must be set before entering
+  var pwDone = false;         // true once the password has been set in this visit
+
   var sb = window.supabase.createClient(window.JL_CONFIG.SUPABASE_URL, window.JL_CONFIG.SUPABASE_ANON_KEY);
   var catsCache = [];
 
@@ -24,8 +38,17 @@
   }
 
   function show(view) {
-    ["setup-view", "login-view", "app-view"].forEach(function (id) { $(id).classList.add("hidden"); });
+    ["setup-view", "login-view", "setpw-view", "app-view"].forEach(function (id) { $(id).classList.add("hidden"); });
     $(view).classList.remove("hidden");
+  }
+
+  function showSetPassword() {
+    if (arrivalType === "invite") {
+      $("setpw-sub").textContent = "Welcome to JasminLearna. Your admin account is confirmed — now choose a password to finish setting it up. You will sign in with this password from now on.";
+    } else {
+      $("setpw-sub").textContent = "Choose a new password for your admin account. You will sign in with this password from now on.";
+    }
+    show("setpw-view");
   }
 
   function switchPanel(name) {
@@ -62,7 +85,9 @@
     var email = $("login-email").value.trim();
     var note = $("login-note");
     if (!email) { note.textContent = "Type your email above first, then click reset."; note.className = "form-note err"; return; }
-    sb.auth.resetPasswordForEmail(email).then(function (res) {
+    sb.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.href.split("#")[0].split("?")[0]
+    }).then(function (res) {
       note.textContent = res.error ? ("Reset failed: " + res.error.message)
         : "Password reset email sent — check your inbox.";
       note.className = "form-note " + (res.error ? "err" : "ok");
@@ -80,7 +105,53 @@
     loadCategoriesCache().then(function () { switchPanel("dashboard"); });
   }
 
+  /* Recovery links also fire this event when Supabase processes them;
+     route them through the same set-password card as invite arrivals. */
+  try {
+    sb.auth.onAuthStateChange(function (event) {
+      if (event === "PASSWORD_RECOVERY" && !pwDone) {
+        arrivalType = arrivalType || "recovery";
+        pwGate = true;
+        showSetPassword();
+      }
+    });
+  } catch (e) { /* best-effort only — normal sign-in flow is unaffected */ }
+
+  $("setpw-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var note = $("setpw-note");
+    var pw1 = $("setpw-new").value;
+    var pw2 = $("setpw-confirm").value;
+    function fail(msg) { note.textContent = msg; note.className = "form-note err"; }
+    if (pw1.length < 8) { fail("Your password must be at least 8 characters long."); return; }
+    if (pw1 !== pw2) { fail("The two passwords do not match — please type the same password in both fields."); return; }
+    var btn = $("setpw-btn");
+    btn.disabled = true;
+    note.textContent = "Setting your password…"; note.className = "form-note";
+    sb.auth.updateUser({ password: pw1 }).then(function (res) {
+      btn.disabled = false;
+      if (res.error) { fail("Could not set the password: " + res.error.message); return; }
+      pwDone = true; pwGate = false;
+      try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e2) {}
+      note.textContent = "Password set — welcome to your admin desk."; note.className = "form-note ok";
+      var user = (res.data && res.data.user) || null;
+      setTimeout(function () {
+        if (user) { enterApp(user); return; }
+        sb.auth.getSession().then(function (r) {
+          if (r.data && r.data.session) enterApp(r.data.session.user);
+          else show("login-view");
+        });
+      }, 900);
+    });
+  });
+
   sb.auth.getSession().then(function (res) {
+    /* Invite/recovery arrival: she has a session but no password yet —
+       the set-password card comes first, before the dashboard.
+       If neither the hash nor the event is present (e.g. she refreshed
+       after arriving), pwGate is false and the normal flow below runs:
+       she is not trapped and can use "Forgot password" later. */
+    if (pwGate && !pwDone) { showSetPassword(); return; }
     if (res.data && res.data.session) enterApp(res.data.session.user);
     else show("login-view");
   });
