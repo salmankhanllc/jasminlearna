@@ -17,9 +17,9 @@
       var fEl = document.getElementById("featured-lesson");
       if (fEl && featured) {
         fEl.innerHTML =
-          '<a class="card-img" href="lesson.html?slug=' + encodeURIComponent(featured.slug) + '"><span><small>' +
+          '<a class="card-img jl-reveal" href="lesson.html?slug=' + encodeURIComponent(featured.slug) + '"><span><small>' +
           window.JL_esc(window.JL_catName(featured.category_slug)) + "</small>" + window.JL_esc(featured.title) + "</span></a>" +
-          "<div>" +
+          "<div class=\"jl-reveal\">" +
           (featured.is_sample ? '<span class="badge badge-sample">Sample lesson</span>' : "") +
           "<h2 style='font-size:2rem;margin-top:10px'><a href='lesson.html?slug=" + encodeURIComponent(featured.slug) + "'>" + window.JL_esc(featured.title) + "</a></h2>" +
           "<p style='color:var(--muted)'>" + window.JL_esc(featured.excerpt) + "</p>" +
@@ -33,7 +33,7 @@
       var cEl = document.getElementById("home-categories");
       if (cEl) {
         cEl.innerHTML = cats.map(function (c) {
-          return '<a class="cat-card" href="category.html?slug=' + encodeURIComponent(c.slug) + '"><h3>' +
+          return '<a class="cat-card jl-reveal" href="category.html?slug=' + encodeURIComponent(c.slug) + '"><h3>' +
             window.JL_esc(c.name) + "</h3><p>" + window.JL_esc(c.description || "") + "</p></a>";
         }).join("");
       }
