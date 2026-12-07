@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learners' Chat — JasminLearna</title>
+<meta name="description" content="The JasminLearna learners' chat: practise English with other students, ask questions and learn together. Teacher Jasmin joins in too.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JasminLearna">
+<meta property="og:title" content="Learners' Chat — JasminLearna">
+<meta property="og:description" content="Practise English with other JasminLearna students in the learners' chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#102B46">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JasminLearna">
+</head>
+<body>
+<div class="topbar"><div class="container"><span class="topbar-left">Online English Academy — classes worldwide</span><span class="topbar-right"><a class="topbar-phone" href="tel:+923209350310">+92 320 9350310</a><span class="topbar-sep" aria-hidden="true"></span><a class="topbar-ig" href="https://www.instagram.com/itsjasminlearna" target="_blank" rel="noopener">Instagram — @itsjasminlearna</a><span class="topbar-sep" aria-hidden="true"></span><button type="button" class="topbar-install pwa-install-btn" hidden>Install app</button><span class="topbar-sep" aria-hidden="true"></span><a class="topbar-admin" href="admin/">Admin sign in</a></span></div></div>
+<header class="site-header"><div class="container">
+  <a class="brand" href="index.html"><span class="brand-mark">J<span>L</span></span><span><span class="brand-name">JasminLearna</span><span class="brand-tag">Learn English with Confidence</span></span></a>
+  <button class="nav-toggle" aria-label="Menu">Menu</button>
+  <nav class="main-nav">
+    <a href="index.html">Home</a><a href="lessons.html">Lessons</a><a href="classes.html">Classes</a>
+    <a href="category.html?slug=grammar">Grammar</a><a href="category.html?slug=speaking-conversation">Speaking</a>
+    <a href="category.html?slug=ielts-exam-english">IELTS</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="chat.html" class="active">Chat</a>
+  </nav>
+</div></header>
+
+<main class="container">
+  <div class="page-head jl-reveal"><span class="page-eyebrow">Community</span><h1>Learners' Chat</h1>
+  <p class="page-lead">Practise English with other JasminLearna students. Write a little English every day, ask questions and help each other — kindly, and in English. Teacher Jasmin joins the chat too; her messages carry a gold <strong>Teacher</strong> badge.</p></div>
+
+  <div class="chat-wrap">
+    <div id="chat-offline" class="empty" hidden>
+      <p>The learners' chat is not available at the moment. Please try again soon — the free <a href="lessons.html">lessons</a> are always open.</p>
+    </div>
+
+    <div id="chat-auth" hidden>
+      <div class="chat-tabs" role="tablist" aria-label="Chat account">
+        <button type="button" id="tab-signin" class="chat-tab active" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" id="tab-signup" class="chat-tab" role="tab" aria-selected="false">Create account</button>
+      </div>
+
+      <form class="form-card" id="signin-form" novalidate>
+        <div class="field"><label for="si-email">Email *</label><input id="si-email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="si-password">Password *</label><input id="si-password" type="password" autocomplete="current-password" required></div>
+        <button class="btn" type="submit">Sign in to chat</button>
+        <p class="form-note chat-note" id="signin-note"></p>
+      </form>
+
+      <form class="form-card" id="signup-form" novalidate hidden>
+        <div class="field"><label for="su-name">Your name in the chat *</label><input id="su-name" type="text" autocomplete="name" maxlength="40" required></div>
+        <div class="field"><label for="su-email">Email *</label><input id="su-email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="su-password">Password *</label><input id="su-password" type="password" autocomplete="new-password" required></div>
+        <button class="btn btn-gold" type="submit">Create my account</button>
+        <p class="form-note chat-note" id="signup-note"></p>
+        <p class="fine-print">Your chat name is shown next to your messages. Please be kind and respectful — messages that are rude or not in English may be removed by the teacher.</p>
+      </form>
+    </div>
+
+    <div id="chat-name" hidden>
+      <form class="form-card" id="name-form" novalidate>
+        <h2 class="chat-form-title">Choose your chat name</h2>
+        <p class="chat-form-sub">You are signed in. Before you post, tell the other learners what to call you.</p>
+        <div class="field"><label for="nm-name">Your name in the chat *</label><input id="nm-name" type="text" autocomplete="name" maxlength="40" required></div>
+        <button class="btn btn-gold" type="submit">Save and start chatting</button>
+        <p class="form-note chat-note" id="name-note"></p>
+      </form>
+    </div>
+
+    <div id="chat-room" hidden>
+      <div class="chat-room-head">
+        <p class="chat-hello">Chatting as <strong id="chat-myname"></strong></p>
+        <button type="button" class="btn btn-outline chat-signout" id="chat-signout">Sign out</button>
+      </div>
+      <div class="chat-messages" id="chat-messages" aria-live="polite">
+        <p class="chat-status" id="chat-status">Loading messages…</p>
+      </div>
+      <form id="chat-send" class="chat-send" novalidate>
+        <textarea id="chat-input" rows="2" maxlength="500" placeholder="Write a message in English…" aria-label="Your message"></textarea>
+        <button class="btn btn-gold" type="submit" id="chat-send-btn">Send</button>
+      </form>
+      <div class="chat-send-meta"><p class="form-note chat-note" id="chat-send-note"></p><span class="chat-count"><span id="chat-count">0</span>/500</span></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4>JasminLearna</h4>
+      <p class="footer-blurb">Learn English with Confidence. Clear English lessons by teacher Jasmin, for learners everywhere.</p>
+      <p class="footer-social"><a href="https://www.instagram.com/itsjasminlearna" target="_blank" rel="noopener">Instagram — @itsjasminlearna</a></p>
+      <p class="footer-academy">JasminLearna Academy — Online English Classes &amp; Tuition</p>
+      <p class="footer-install"><button type="button" class="footer-install-btn pwa-install-btn" hidden>Install the JasminLearna app</button></p>
+    </div>
+    <div><h4>Learn</h4><a href="lessons.html">All Lessons</a><a href="classes.html">Classes &amp; Tuition</a><a href="category.html?slug=english-for-beginners">For Beginners</a><a href="category.html?slug=grammar">Grammar</a><a href="category.html?slug=ielts-exam-english">IELTS &amp; Exams</a></div>
+    <div><h4>Website</h4>
+      <a href="about.html">About</a><a href="contact.html">Contact</a><a href="admin/">Admin sign in</a>
+    </div>
+    <div><h4>Policies</h4>
+      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="editorial.html">Editorial Policy</a><a href="cookies.html">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© <span id="yr"></span> JasminLearna. All rights reserved.</span><span>Learn More. Speak More. Grow Every Day.</span></div></div>
+</footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/chat.js"></script>
+<script src="assets/js/anim.js"></script>
+<script src="assets/js/pwa.js"></script>
+</body>
+</html>
