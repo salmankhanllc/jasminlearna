@@ -138,7 +138,7 @@
     if (l.is_featured) badges += '<span class="badge badge-featured">Featured</span> ';
     if (l.is_sample) badges += '<span class="badge badge-sample">Sample lesson</span>';
     return (
-      '<article class="card fade-up">' +
+      '<article class="card jl-reveal">' +
         '<a class="card-img" href="lesson.html?slug=' + encodeURIComponent(l.slug) + '" aria-label="' + esc(l.title) + '">' +
           "<span><small>" + esc(catName(l.category_slug)) + "</small>" + esc(l.title) + "</span>" +
         "</a>" +
