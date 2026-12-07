@@ -3,5 +3,5 @@ Allow: /
 Disallow: /admin/
 
 # Replace with your real domain after deployment:
-Sitemap: https://salmankhanllc.github.io/jasminlearna/sitemap.xml
+Sitemap: https://yasminuom-bot.github.io/jasminlearna/sitemap.xml
 
