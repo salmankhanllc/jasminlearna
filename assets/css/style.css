@@ -593,3 +593,9 @@ html.jl-anim .jl-reveal.jl-in{opacity:1;transform:none}
 .settings-row input[type="text"]{flex:1 1 220px;padding:.65rem .8rem;border:1px solid #CBD5E1;border-radius:9px;font:400 1rem "Source Sans 3",sans-serif}
 .settings-status{min-height:1.2em;color:#33691E;font-size:.92rem;margin:.6rem 0 0}
 .st-size-active{background:#102B46!important;color:#E9CE8C!important;border-color:#102B46!important}
+
+/* Chat page: Chat / Settings view switch */
+.chat-viewtabs{display:flex;gap:.5rem;margin:0 0 1rem}
+.chat-viewtab{flex:1;padding:.7rem 1rem;border:1px solid #102B46;border-radius:999px;background:#fff;color:#102B46;font:700 .95rem "Source Sans 3",sans-serif;cursor:pointer}
+.chat-viewtab.active{background:#102B46;color:#E9CE8C}
+#chat-settings .settings-card{margin-bottom:1rem}
