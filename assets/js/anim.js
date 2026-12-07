@@ -33,7 +33,7 @@
   });
   document.body.appendChild(toTop);
   function onScrollTop() {
-    toTop.classList.toggle("show", window.scrollY > 600);
+    toTop.classList.toggle("show", window.scrollY > 1000);
   }
   var ticking = false;
   window.addEventListener("scroll", function () {
