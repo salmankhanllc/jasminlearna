@@ -122,3 +122,17 @@
     }).catch(function () { latest(); });
   });
 })();
+
+/* Saved text size (set on the Settings page) + app-nav active state. */
+(function () {
+  try {
+    var s = localStorage.getItem("jl_text_size");
+    var map = { s: "15px", m: "16px", l: "17.5px" };
+    if (s && map[s]) document.documentElement.style.fontSize = map[s];
+  } catch (e) {}
+  var page = window.location.pathname.split("/").pop() || "index.html";
+  if (page === "lesson.html" || page === "category.html") page = "lessons.html";
+  document.querySelectorAll(".appnav a").forEach(function (a) {
+    if (a.getAttribute("href") === page) a.classList.add("active");
+  });
+})();
