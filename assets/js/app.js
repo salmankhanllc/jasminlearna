@@ -139,10 +139,13 @@
     if (l.is_sample) badges += '<span class="badge badge-sample">Sample lesson</span>';
     return (
       '<article class="card jl-reveal">' +
-        '<a class="card-img" href="lesson.html?slug=' + encodeURIComponent(l.slug) + '" aria-label="' + esc(l.title) + '">' +
-          "<span><small>" + esc(catName(l.category_slug)) + "</small>" + esc(l.title) + "</span>" +
+        '<a class="card-img' + (l.featured_image ? " has-photo" : "") + '" href="lesson.html?slug=' + encodeURIComponent(l.slug) + '" aria-label="' + esc(l.title) + '">' +
+          (l.featured_image
+            ? '<img src="' + esc(l.featured_image) + '" alt="' + esc(l.image_alt || l.title) + '" loading="lazy">'
+            : "<span><small>" + esc(catName(l.category_slug)) + "</small></span>") +
         "</a>" +
         '<div class="card-body">' +
+          '<div class="card-meta"><span>' + esc(catName(l.category_slug)) + "</span></div>" +
           (badges ? "<div>" + badges + "</div>" : "") +
           '<h3><a href="lesson.html?slug=' + encodeURIComponent(l.slug) + '">' + esc(l.title) + "</a></h3>" +
           "<p>" + esc(l.excerpt) + "</p>" +
