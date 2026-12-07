@@ -12,7 +12,7 @@
    ============================================================ */
 "use strict";
 
-var CACHE = "jl-v5";
+var CACHE = "jl-v6";
 var BASE = self.registration.scope; // absolute URL of the site root
 
 var CORE = [
