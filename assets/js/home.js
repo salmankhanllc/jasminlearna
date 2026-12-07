@@ -17,8 +17,10 @@
       var fEl = document.getElementById("featured-lesson");
       if (fEl && featured) {
         fEl.innerHTML =
-          '<a class="card-img jl-reveal" href="lesson.html?slug=' + encodeURIComponent(featured.slug) + '"><span><small>' +
-          window.JL_esc(window.JL_catName(featured.category_slug)) + "</small>" + window.JL_esc(featured.title) + "</span></a>" +
+          '<a class="card-img jl-reveal' + (featured.featured_image ? " has-photo" : "") + '" href="lesson.html?slug=' + encodeURIComponent(featured.slug) + '">' +
+          (featured.featured_image
+            ? '<img src="' + window.JL_esc(featured.featured_image) + '" alt="' + window.JL_esc(featured.image_alt || featured.title) + '">'
+            : "<span><small>" + window.JL_esc(window.JL_catName(featured.category_slug)) + "</small></span>") + "</a>" +
           "<div class=\"jl-reveal\">" +
           (featured.is_sample ? '<span class="badge badge-sample">Sample lesson</span>' : "") +
           "<h2 style='font-size:2rem;margin-top:10px'><a href='lesson.html?slug=" + encodeURIComponent(featured.slug) + "'>" + window.JL_esc(featured.title) + "</a></h2>" +
@@ -33,8 +35,14 @@
       var cEl = document.getElementById("home-categories");
       if (cEl) {
         cEl.innerHTML = cats.map(function (c) {
-          return '<a class="cat-card jl-reveal" href="category.html?slug=' + encodeURIComponent(c.slug) + '"><h3>' +
-            window.JL_esc(c.name) + "</h3><p>" + window.JL_esc(c.description || "") + "</p></a>";
+          var words = String(c.name || "").replace(/&/g, " ").split(/\s+/).filter(Boolean);
+          var mono = words.length > 1
+            ? (words[0].charAt(0) + words[words.length - 1].charAt(0)).toUpperCase()
+            : String(c.name || "").slice(0, 2).toUpperCase();
+          return '<a class="tile jl-reveal" href="category.html?slug=' + encodeURIComponent(c.slug) + '">' +
+            '<span class="tile-mark" aria-hidden="true">' + window.JL_esc(mono) + "</span>" +
+            '<span class="tile-body"><h3>' + window.JL_esc(c.name) + "</h3><p>" + window.JL_esc(c.description || "") + "</p></span>" +
+            '<span class="tile-arrow" aria-hidden="true">&rarr;</span></a>';
         }).join("");
       }
     });
