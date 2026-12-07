@@ -265,6 +265,8 @@ html.jl-anim .jl-reveal.jl-in{opacity:1;transform:none}
 .book-call .call-num{font-weight:700;font-size:1.15rem;color:var(--navy);letter-spacing:.02em}
 .btn-whatsapp{background:#1FA855;border-color:#1FA855;color:#fff!important}
 .btn-whatsapp:hover{background:#178a44;border-color:#178a44;box-shadow:0 6px 16px rgba(31,168,85,.3)}
+.btn-insta{background:#fff;border-color:var(--navy);color:var(--navy)!important}
+.btn-insta:hover{background:var(--navy);color:#fff!important;box-shadow:0 6px 16px rgba(16,43,70,.25)}
 
 /* ---------- back to top (element created by anim.js) ---------- */
 .to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;border:1px solid var(--gold);font-size:1.15rem;line-height:1;cursor:pointer;z-index:60;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease,background .2s ease}
