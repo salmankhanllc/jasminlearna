@@ -35,7 +35,12 @@
   <div class="page-head jl-reveal"><span class="page-eyebrow">Community</span><h1>Learners' Chat</h1>
   <p class="page-lead">Practise English with other JasminLearna students. Write a little English every day, ask questions and help each other — kindly, and in English. Teacher Jasmin joins the chat too; her messages carry a gold <strong>Teacher</strong> badge.</p></div>
 
-  <div class="chat-wrap">
+    <div class="chat-wrap">
+    <div class="chat-viewtabs" role="tablist" aria-label="Chat and settings">
+      <button type="button" id="viewTabChat" class="chat-viewtab active" role="tab" aria-selected="true">Chat</button>
+      <button type="button" id="viewTabSettings" class="chat-viewtab" role="tab" aria-selected="false">Settings</button>
+    </div>
+
     <div id="chat-offline" class="empty" hidden>
       <p>The learners' chat is not available at the moment. Please try again soon — the free <a href="lessons.html">lessons</a> are always open.</p>
     </div>
@@ -88,6 +93,53 @@
       <div class="chat-send-meta"><p class="form-note chat-note" id="chat-send-note"></p><span class="chat-count"><span id="chat-count">0</span>/500</span></div>
     </div>
   </div>
+
+    <div id="chat-settings" hidden>
+      <section class="settings-card">
+        <h2>Your chat name</h2>
+        <p class="settings-note">This is the name other learners see when you write in the chat.</p>
+        <div class="settings-row">
+          <input type="text" id="stName" maxlength="40" placeholder="Your name" autocomplete="name">
+          <button type="button" class="btn btn-gold" id="stNameSave">Save name</button>
+        </div>
+        <p class="settings-status" id="stNameStatus"></p>
+      </section>
+      <section class="settings-card">
+        <h2>Text size</h2>
+        <p class="settings-note">Choose the reading size that suits you. It applies across the whole app.</p>
+        <div class="settings-row">
+          <button type="button" class="btn st-size" data-size="s">Small</button>
+          <button type="button" class="btn st-size" data-size="m">Standard</button>
+          <button type="button" class="btn st-size" data-size="l">Large</button>
+        </div>
+        <p class="settings-status" id="stSizeStatus"></p>
+      </section>
+      <section class="settings-card">
+        <h2>App updates</h2>
+        <p class="settings-note">Check for the newest version of the app at any time.</p>
+        <div class="settings-row">
+          <button type="button" class="btn btn-gold" id="stUpdateBtn">Check for updates</button>
+        </div>
+        <p class="settings-status" id="stUpdateStatus"></p>
+      </section>
+      <section class="settings-card">
+        <h2>Offline data</h2>
+        <p class="settings-note">Clear the small offline copy of pages kept on this device.</p>
+        <div class="settings-row">
+          <button type="button" class="btn" id="stClearCache">Clear offline copy</button>
+        </div>
+        <p class="settings-status" id="stCacheStatus"></p>
+      </section>
+      <section class="settings-card">
+        <h2>Your account</h2>
+        <p class="settings-note">Sign out when you are finished on a shared phone.</p>
+        <div class="settings-row">
+          <button type="button" class="btn" id="stSignOut">Sign out</button>
+        </div>
+        <p class="settings-status" id="stAccountStatus"></p>
+      </section>
+      <p class="settings-note">More options are on the full <a href="settings.html">Settings page</a>.</p>
+    </div>
 </main>
 
 <footer class="site-footer">
@@ -115,6 +167,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/chat.js"></script>
+<script src="assets/js/settings.js"></script>
 <script src="assets/js/anim.js"></script>
 <script src="assets/js/pwa.js"></script>
 <nav class="appnav" aria-label="App navigation">
