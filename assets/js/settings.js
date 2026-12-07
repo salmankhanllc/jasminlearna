@@ -24,7 +24,8 @@
   var nameSave = document.getElementById("stNameSave");
   var currentUser = null;
 
-  if (sb && nameInput) {
+  function loadName() {
+    if (!sb || !nameInput) return;
     sb.auth.getUser().then(function (res) {
       var user = res && res.data ? res.data.user : null;
       if (!user) {
@@ -38,6 +39,10 @@
           status("stNameStatus", "Signed in — this name is shown in the Learners' Chat.");
         });
     });
+  }
+  if (sb && nameInput) {
+    loadName();
+    document.addEventListener("jl:settings-open", loadName);
     nameSave.addEventListener("click", function () {
       var name = (nameInput.value || "").trim();
       if (!currentUser) { status("stNameStatus", "Sign in on the Chat page first, then save your name here."); return; }
@@ -118,4 +123,28 @@
       });
     });
   }
+})();
+
+
+/* Chat page: Chat / Settings view switch (only where the tabs exist). */
+(function () {
+  var tabChat = document.getElementById("viewTabChat");
+  var tabSettings = document.getElementById("viewTabSettings");
+  var panel = document.getElementById("chat-settings");
+  if (!tabChat || !tabSettings || !panel) return;
+  var chatBlocks = ["chat-offline", "chat-auth", "chat-name", "chat-room"];
+  function show(settings) {
+    tabChat.classList.toggle("active", !settings);
+    tabSettings.classList.toggle("active", settings);
+    tabChat.setAttribute("aria-selected", String(!settings));
+    tabSettings.setAttribute("aria-selected", String(settings));
+    panel.hidden = !settings;
+    chatBlocks.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = settings ? "none" : "";
+    });
+    if (settings) document.dispatchEvent(new Event("jl:settings-open"));
+  }
+  tabChat.addEventListener("click", function () { show(false); });
+  tabSettings.addEventListener("click", function () { show(true); });
 })();
