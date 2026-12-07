@@ -565,3 +565,8 @@ html.jl-anim .jl-reveal.jl-in{opacity:1;transform:none}
   .chat-send{flex-direction:column}
   .chat-send .btn{width:100%}
 }
+
+/* Updates button (top bar) */
+.topbar-updates{background:transparent;border:1px solid rgba(216,178,90,.75);color:#E9CE8C;font:600 .78rem/1 "Source Sans 3",sans-serif;letter-spacing:.04em;padding:.34rem .7rem;border-radius:999px;cursor:pointer;margin-right:.65rem;vertical-align:middle}
+.topbar-updates:hover{background:rgba(216,178,90,.16)}
+.topbar-updates:disabled{opacity:.65;cursor:default}
