@@ -21,7 +21,7 @@ window.JL_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_nl9HRAzRbnO8gAPzPa3zKA_nAZ1CHQ9", // publishable (anon) public key — safe in frontend, RLS controls access
   SITE_NAME: "JasminLearna",
   SITE_TAGLINE: "Learn English with Confidence",
-  SITE_URL: "https://salmankhanllc.github.io/jasminlearna" // used for canonical/OG URLs
+  SITE_URL: "https://yasminuom-bot.github.io/jasminlearna" // used for canonical/OG URLs
 };
 
 window.JL_isConfigured = function () {
