@@ -12,7 +12,7 @@
    ============================================================ */
 "use strict";
 
-var CACHE = "jl-v2";
+var CACHE = "jl-v3";
 var BASE = self.registration.scope; // absolute URL of the site root
 
 var CORE = [
@@ -22,6 +22,7 @@ var CORE = [
   "lesson.html",
   "classes.html",
   "chat.html",
+  "settings.html",
   "category.html",
   "about.html",
   "contact.html",
